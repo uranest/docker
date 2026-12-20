@@ -1,0 +1,11 @@
+fn ready() Status:
+    tries i32 = 0
+    while tries < 120:
+        node Node
+        node.id = self.id
+        if node.running():
+            if self.hostPort == 0 or self.portOpen():
+                return Status::ok(0)
+        time::sleep(500)
+        tries += 1
+    return Status::fail("docker: container not ready\n")

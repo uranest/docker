@@ -1,0 +1,28 @@
+struct Engine:
+    sock String
+    client Client
+
+    pub fn open() Engine:
+        engine Engine
+        found Sock = Sock::find()
+        engine.sock = found.path
+        engine.client = Client::unix(engine.sock)
+        return engine
+
+    fn get(path String) Promise<Reply>:
+        return self.client.get(path)
+
+    fn post(path String, body String) Promise<Reply>:
+        return self.client.post(path, body)
+
+    fn post(path String, body Json) Promise<Reply>:
+        return self.client.post(path, body)
+
+    fn delete(path String) Promise<Reply>:
+        return self.client.delete(path)
+
+    use "./reply"
+
+operator = (left &Engine, right &Engine):
+    left.sock = right.sock
+    left.client = right.client

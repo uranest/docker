@@ -1,0 +1,42 @@
+fn splitPort(pair String) Array<String>:
+    parts Array<String>
+    sep String = ":"
+    colon i32 = pair.find(sep.chars())
+    if colon < 0:
+        parts.push(pair)
+        parts.push(pair)
+        return parts
+    parts.push(pair.substr(0, colon))
+    parts.push(pair.substr(colon + 1, pair.size - colon - 1))
+    return parts
+
+fn createBody(image String, env Array<String>, ports Array<String>, cmd String) String:
+    body Json = Json::object()
+    body.put("Image", Json::text(image))
+    body.put("Env", Json::strings(env))
+    exposed Json = Json::object()
+    bindings Json = Json::object()
+    i i32 = 0
+    while i < ports.size:
+        parts Array<String> = splitPort(ports[i])
+        host String = parts[0]
+        guest String = parts[1]
+        tcp String = $"{guest}/tcp"
+        exposed.put(tcp, Json::object())
+        bind Json = Json::object()
+        bind.put("HostPort", Json::text(host))
+        row Json = Json::array()
+        row.add(bind)
+        bindings.put(tcp, row)
+        i += 1
+    body.put("ExposedPorts", exposed)
+    hostConfig Json = Json::object()
+    hostConfig.put("PortBindings", bindings)
+    body.put("HostConfig", hostConfig)
+    if cmd.size > 0:
+        args Json = Json::array()
+        args.add(Json::text("sh"))
+        args.add(Json::text("-c"))
+        args.add(Json::text(cmd))
+        body.put("Cmd", args)
+    return body.encode()

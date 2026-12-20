@@ -1,0 +1,37 @@
+struct Container:
+    image String
+    name String
+    id String
+    envText Array<String>
+    portText Array<String>
+    cmdText String
+    hostPort i32
+
+    pub fn create(image String) Container:
+        box Container
+        box.image = image
+        return box
+
+    fn env(key String, value String):
+        self.envText.push($"{key}={value}")
+
+    fn port(host i32, guest i32):
+        self.portText.push($"{host}:{guest}")
+        if self.hostPort == 0:
+            self.hostPort = host
+
+    fn cmd(text String):
+        self.cmdText = text
+
+    use "./run"
+    use "./port"
+    use "./wait"
+
+operator = (left &Container, right &Container):
+    left.image = right.image
+    left.name = right.name
+    left.id = right.id
+    left.envText = right.envText
+    left.portText = right.portText
+    left.cmdText = right.cmdText
+    left.hostPort = right.hostPort

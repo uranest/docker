@@ -1,0 +1,40 @@
+fn exec(cmd String) Promise<String>:
+    engine Engine = Engine::open()
+    body Json = Json::object()
+    body.put("AttachStdout", Json::flag(True))
+    body.put("AttachStderr", Json::flag(True))
+    args Json = Json::array()
+    args.add(Json::text("sh"))
+    args.add(Json::text("-c"))
+    args.add(Json::text(cmd))
+    body.put("Cmd", args)
+
+    reply Reply
+    match engine.post($"/containers/{self.id}/exec", body):
+        case fail(e):
+            return Promise::fail(e)
+        case pending():
+            return Promise::fail("docker: exec pending\n")
+        case ok(got):
+            if not engine.ok(got):
+                return Promise::fail(engine.failText(got))
+            reply = got
+
+    execId String = engine.jsonId(reply.body)
+    if execId.size == 0:
+        return Promise::fail("docker: exec returned no id\n")
+
+    start Json = Json::object()
+    start.put("Detach", Json::flag(False))
+    start.put("Tty", Json::flag(False))
+    match engine.post($"/exec/{execId}/start", start):
+        case fail(e):
+            return Promise::fail(e)
+        case pending():
+            return Promise::fail("docker: exec start pending\n")
+        case ok(out):
+            if not engine.ok(out):
+                return Promise::fail(engine.failText(out))
+            stream Stream = Stream::create(out.body)
+            return Promise::ok(stream.demux())
+    return Promise::fail("docker: exec start pending\n")

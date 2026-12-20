@@ -1,0 +1,18 @@
+fn pull() Status:
+    engine Engine = Engine::open()
+    empty String
+    path String = $"/images/create?fromImage={self.name}&tag={self.tag}"
+    reply Reply
+    match engine.post(path, empty):
+        case fail(e):
+            return Status::fail(e)
+        case pending():
+            return Status::fail("docker: pull pending\n")
+        case ok(got):
+            reply = got
+    if not engine.ok(reply):
+        return Status::fail(engine.failText(reply))
+    err String = "\"error\""
+    if reply.body.contains(err.chars()):
+        return Status::fail(reply.body)
+    return Status::ok(0)

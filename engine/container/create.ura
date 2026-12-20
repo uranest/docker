@@ -1,0 +1,59 @@
+fn nodeFrom(engine Engine, reply Reply) Promise<Node>:
+    if not engine.ok(reply):
+        return Promise::fail(engine.failText(reply))
+    node Node
+    node.id = engine.jsonId(reply.body)
+    if node.id.size == 0:
+        return Promise::fail("docker: create returned no id\n")
+    return Promise::ok(node)
+
+fn createOnce(path String, body String) Promise<Node>:
+    engine Engine = Engine::open()
+    reply Reply
+    match engine.post(path, body):
+        case fail(e):
+            return Promise::fail(e)
+        case pending():
+            return Promise::fail("docker: create pending\n")
+        case ok(got):
+            reply = got
+    return nodeFrom(engine, reply)
+
+fn createNode(name String, image String, env Array<String>, ports Array<String>, cmd String) Promise<Node>:
+    path String = "/containers/create"
+    if name.size > 0:
+        path = $"/containers/create?name={name}"
+    body String = createBody(image, env, ports, cmd)
+    why String
+    match createOnce(path, body):
+        case pending():
+            return Promise::fail("docker: create pending\n")
+        case ok(node):
+            return Promise::ok(node)
+        case fail(e):
+            why = e
+
+    missing String = "No such image"
+    notFound String = "http 404"
+    if why.contains(missing.chars()) or why.contains(notFound.chars()):
+        img Image = Image::parse(image)
+        match img.pull():
+            case fail(e):
+                return Promise::fail(e)
+            case pending():
+                return Promise::fail("docker: pull pending\n")
+            case ok(pulled):
+        return createOnce(path, body)
+
+    conflict String = "http 409"
+    if name.size > 0 and why.contains(conflict.chars()):
+        old Node
+        old.id = name
+        match old.remove():
+            case fail(e):
+                return Promise::fail(e)
+            case pending():
+                return Promise::fail("docker: remove pending\n")
+            case ok(removed):
+        return createOnce(path, body)
+    return Promise::fail(why)

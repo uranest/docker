@@ -1,0 +1,14 @@
+struct Node:
+    id String
+
+    pub fn create(name String, image String, env Array<String>, ports Array<String>, cmd String) Promise<Node>:
+        return createNode(name, image, env, ports, cmd)
+
+    use "./life"
+    use "./exec"
+
+use "./body"
+use "./create"
+
+operator = (left &Node, right &Node):
+    left.id = right.id

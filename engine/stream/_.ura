@@ -1,0 +1,32 @@
+use "./bytes"
+
+struct Stream:
+    raw String
+
+    pub fn create(raw String) Stream:
+        stream Stream
+        stream.raw = raw
+        return stream
+
+    fn demux() String:
+        out String
+        i i32 = 0
+        while i + 8 <= self.raw.size:
+            kind i32 = byteAt(self.raw, i)
+            if kind > 2:
+                return self.raw
+            size i32 = (byteAt(self.raw, i + 4) * 16777216)
+                + (byteAt(self.raw, i + 5) * 65536)
+                + (byteAt(self.raw, i + 6) * 256)
+                + byteAt(self.raw, i + 7)
+            i += 8
+            if size < 0 or i + size > self.raw.size:
+                break
+            out = appendBytes(out, sliceBytes(self.raw, i, size))
+            i += size
+        if out.size == 0:
+            return self.raw
+        return out
+
+operator = (left &Stream, right &Stream):
+    left.raw = right.raw

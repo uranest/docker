@@ -1,0 +1,29 @@
+struct Image:
+    name String
+    tag String
+
+    pub fn parse(text String) Image:
+        image Image
+        image.name = text
+        image.tag = "latest"
+        slash String = "/"
+        sep String = ":"
+        slashAt i32 = text.find(slash.chars())
+        colon i32 = text.find(sep.chars())
+        i i32 = 0
+        while i < text.size:
+            if text.data[i] == '/':
+                slashAt = i
+            if text.data[i] == ':':
+                colon = i
+            i += 1
+        if colon > slashAt:
+            image.name = text.substr(0, colon)
+            image.tag = text.substr(colon + 1, text.size - colon - 1)
+        return image
+
+    use "./pull"
+
+operator = (left &Image, right &Image):
+    left.name = right.name
+    left.tag = right.tag

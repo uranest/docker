@@ -1,0 +1,49 @@
+fn start() Status:
+    node Node
+    match Node::create(self.name, self.image, self.envText, self.portText, self.cmdText):
+        case fail(e):
+            return Status::fail(e)
+        case pending():
+            return Status::fail("docker: create pending\n")
+        case ok(got):
+            node = got
+
+    self.id = node.id
+    match node.start():
+        case fail(e):
+            node.remove()
+            self.id = ""
+            return Status::fail(e)
+        case pending():
+            node.remove()
+            self.id = ""
+            return Status::fail("docker: start pending\n")
+        case ok(started):
+            return Status::ok(0)
+
+fn exec(cmd String) Promise<String>:
+    if self.id.size == 0:
+        return Promise::fail("docker: container not started\n")
+    node Node
+    node.id = self.id
+    return node.exec(cmd)
+
+fn stop() Status:
+    if self.id.size == 0:
+        return Status::ok(0)
+    node Node
+    node.id = self.id
+    match node.stop():
+        case fail(e):
+            return Status::fail(e)
+        case pending():
+            return Status::fail("docker: stop pending\n")
+        case ok(_):
+    match node.remove():
+        case fail(e):
+            return Status::fail(e)
+        case pending():
+            return Status::fail("docker: remove pending\n")
+        case ok(_):
+            self.id = ""
+            return Status::ok(0)
