@@ -9,14 +9,10 @@ fn nodeFrom(engine Engine, reply Reply) Promise<Node>:
 
 fn createOnce(path String, body String) Promise<Node>:
     engine Engine = Engine::open()
-    reply Reply
-    match engine.post(path, body):
-        case fail(e):
-            return Promise::fail(e)
-        case pending():
-            return Promise::fail("docker: create pending\n")
-        case ok(got):
-            reply = got
+    reply Reply = match engine.post(path, body):
+                  case fail(e):   return Promise::fail(e)
+                  case pending(): return Promise::fail("docker: create pending\n")
+                  case ok(got):   got
     return nodeFrom(engine, reply)
 
 fn createNode(name String, image String, env Array<String>, ports Array<String>, cmd String) Promise<Node>:

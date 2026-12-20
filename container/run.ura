@@ -1,12 +1,8 @@
 fn start() Status:
-    node Node
-    match Node::create(self.name, self.image, self.envText, self.portText, self.cmdText):
-        case fail(e):
-            return Status::fail(e)
-        case pending():
-            return Status::fail("docker: create pending\n")
-        case ok(got):
-            node = got
+    node Node = match Node::create(self.name, self.image, self.envText, self.portText, self.cmdText):
+                case fail(e):   return Status::fail(e)
+                case pending(): return Status::fail("docker: create pending\n")
+                case ok(got):   got
 
     self.id = node.id
     match node.start():
@@ -38,12 +34,10 @@ fn stop() Status:
             return Status::fail(e)
         case pending():
             return Status::fail("docker: stop pending\n")
-        case ok(_):
     match node.remove():
         case fail(e):
             return Status::fail(e)
         case pending():
             return Status::fail("docker: remove pending\n")
-        case ok(_):
-            self.id = ""
-            return Status::ok(0)
+    self.id = ""
+    return Status::ok(0)

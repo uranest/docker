@@ -1,28 +1,20 @@
 fn start() Status:
     engine Engine = Engine::open()
     empty String
-    reply Reply
-    match engine.post($"/containers/{self.id}/start", empty):
-        case fail(e):
-            return Status::fail(e)
-        case pending():
-            return Status::fail("docker: start pending\n")
-        case ok(got):
-            reply = got
+    reply Reply = match engine.post($"/containers/{self.id}/start", empty):
+                  case fail(e):   return Status::fail(e)
+                  case pending(): return Status::fail("docker: start pending\n")
+                  case ok(got):   got
     if reply.status == HttpStatus::notModified or engine.ok(reply):
         return Status::ok(0)
     return Status::fail(engine.failText(reply))
 
 fn running() bool:
     engine Engine = Engine::open()
-    reply Reply
-    match engine.get($"/containers/{self.id}/json"):
-        case fail(why):
-            return False
-        case pending():
-            return False
-        case ok(got):
-            reply = got
+    reply Reply = match engine.get($"/containers/{self.id}/json"):
+                  case fail(why): return False
+                  case pending(): return False
+                  case ok(got):   got
     if not engine.ok(reply):
         return False
     match Json::parse(reply.body):
@@ -37,28 +29,20 @@ fn running() bool:
 fn stop() Status:
     engine Engine = Engine::open()
     empty String
-    reply Reply
-    match engine.post($"/containers/{self.id}/stop", empty):
-        case fail(e):
-            return Status::fail(e)
-        case pending():
-            return Status::fail("docker: stop pending\n")
-        case ok(got):
-            reply = got
+    reply Reply = match engine.post($"/containers/{self.id}/stop", empty):
+                  case fail(e):   return Status::fail(e)
+                  case pending(): return Status::fail("docker: stop pending\n")
+                  case ok(got):   got
     if reply.status == HttpStatus::notModified or reply.status == HttpStatus::notFound or engine.ok(reply):
         return Status::ok(0)
     return Status::fail(engine.failText(reply))
 
 fn remove() Status:
     engine Engine = Engine::open()
-    reply Reply
-    match engine.delete($"/containers/{self.id}?force=1"):
-        case fail(e):
-            return Status::fail(e)
-        case pending():
-            return Status::fail("docker: remove pending\n")
-        case ok(got):
-            reply = got
+    reply Reply = match engine.delete($"/containers/{self.id}?force=1"):
+                  case fail(e):   return Status::fail(e)
+                  case pending(): return Status::fail("docker: remove pending\n")
+                  case ok(got):   got
     if reply.status == HttpStatus::notFound or engine.ok(reply):
         return Status::ok(0)
     return Status::fail(engine.failText(reply))
