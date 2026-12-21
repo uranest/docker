@@ -10,13 +10,11 @@ struct Image:
         sep String = ":"
         slashAt i32 = text.find(slash.chars())
         colon i32 = text.find(sep.chars())
-        i i32 = 0
-        while i < text.size:
+        for i in Range::new(0, text.size):
             if text.data[i] == '/':
                 slashAt = i
             if text.data[i] == ':':
                 colon = i
-            i += 1
         if colon > slashAt:
             image.name = text.substr(0, colon)
             image.tag = text.substr(colon + 1, text.size - colon - 1)

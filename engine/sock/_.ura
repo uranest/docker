@@ -6,7 +6,7 @@ struct Sock:
         name String = "DOCKER_HOST"
         host char[] = cstd::getenv(name.chars())
         if host != []:
-            text String = String::create(host)
+            text String = String::new(host)
             prefix String = "unix://"
             if text.startsWith(prefix.chars()):
                 sock.path = text.substr(7, text.size - 7)

@@ -3,7 +3,7 @@ use "./bytes"
 struct Stream:
     raw String
 
-    pub fn create(raw String) Stream:
+    pub fn new(raw String) Stream:
         stream Stream
         stream.raw = raw
         return stream

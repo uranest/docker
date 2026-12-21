@@ -31,6 +31,6 @@ fn exec(cmd String) Promise<String>:
         case ok(out):
             if not engine.ok(out):
                 return Promise::fail(engine.failText(out))
-            stream Stream = Stream::create(out.body)
+            stream Stream = Stream::new(out.body)
             return Promise::ok(stream.demux())
     return Promise::fail("docker: exec start pending\n")

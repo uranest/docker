@@ -1,10 +1,10 @@
 fn portOpen() bool:
-    addr Address = match Address::create("127.0.0.1", self.hostPort):
+    addr Address = match Address::new("127.0.0.1", self.hostPort):
                    case fail(why): return False
                    case pending(): return False
                    case ok(value): value
 
-    sock Socket = match Socket::create():
+    sock Socket = match Socket::new():
                   case fail(why): return False
                   case pending(): return False
                   case ok(value): value
@@ -15,7 +15,7 @@ fn portOpen() bool:
             opened = False
         case pending():
             opened = False
-        case ok(done):
+        case ok():
             opened = True
     sock.close()
     return opened

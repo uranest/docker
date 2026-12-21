@@ -7,7 +7,7 @@ struct Container:
     cmdText String
     hostPort i32
 
-    pub fn create(image String) Container:
+    pub fn new(image String) Container:
         box Container
         box.image = image
         return box

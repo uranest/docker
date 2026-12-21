@@ -1,5 +1,4 @@
 dep cstd 0.0.1 https://github.com/uranest/cstd 74d7672
 dep core 0.0.1 https://github.com/uranest/core 7adc918
-dep posix 0.0.1 https://github.com/uranest/posix 0
 dep json 0.0.1 https://github.com/uranest/json 0
 dep http 0.0.1 https://github.com/uranest/http 0

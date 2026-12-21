@@ -38,7 +38,7 @@ fn createNode(name String, image String, env Array<String>, ports Array<String>,
                 return Promise::fail(e)
             case pending():
                 return Promise::fail("docker: pull pending\n")
-            case ok(pulled):
+            case ok():
         return createOnce(path, body)
 
     conflict String = "http 409"
@@ -50,6 +50,6 @@ fn createNode(name String, image String, env Array<String>, ports Array<String>,
                 return Promise::fail(e)
             case pending():
                 return Promise::fail("docker: remove pending\n")
-            case ok(removed):
+            case ok():
         return createOnce(path, body)
     return Promise::fail(why)

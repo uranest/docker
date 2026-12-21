@@ -16,8 +16,7 @@ fn createBody(image String, env Array<String>, ports Array<String>, cmd String) 
     body.put("Env", Json::strings(env))
     exposed Json = Json::object()
     bindings Json = Json::object()
-    i i32 = 0
-    while i < ports.size:
+    for i in Range::new(0, ports.size):
         parts Array<String> = splitPort(ports[i])
         host String = parts[0]
         guest String = parts[1]
@@ -28,7 +27,6 @@ fn createBody(image String, env Array<String>, ports Array<String>, cmd String) 
         row Json = Json::array()
         row.add(bind)
         bindings.put(tcp, row)
-        i += 1
     body.put("ExposedPorts", exposed)
     hostConfig Json = Json::object()
     hostConfig.put("PortBindings", bindings)

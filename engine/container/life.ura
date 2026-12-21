@@ -6,7 +6,7 @@ fn start() Status:
                   case pending(): return Status::fail("docker: start pending\n")
                   case ok(got):   got
     if reply.status == HttpStatus::notModified or engine.ok(reply):
-        return Status::ok(0)
+        return Status::ok()
     return Status::fail(engine.failText(reply))
 
 fn running() bool:
@@ -34,7 +34,7 @@ fn stop() Status:
                   case pending(): return Status::fail("docker: stop pending\n")
                   case ok(got):   got
     if reply.status == HttpStatus::notModified or reply.status == HttpStatus::notFound or engine.ok(reply):
-        return Status::ok(0)
+        return Status::ok()
     return Status::fail(engine.failText(reply))
 
 fn remove() Status:
@@ -44,5 +44,5 @@ fn remove() Status:
                   case pending(): return Status::fail("docker: remove pending\n")
                   case ok(got):   got
     if reply.status == HttpStatus::notFound or engine.ok(reply):
-        return Status::ok(0)
+        return Status::ok()
     return Status::fail(engine.failText(reply))

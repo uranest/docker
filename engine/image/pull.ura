@@ -11,4 +11,4 @@ fn pull() Status:
     err String = "\"error\""
     if reply.body.contains(err.chars()):
         return Status::fail(reply.body)
-    return Status::ok(0)
+    return Status::ok()

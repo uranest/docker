@@ -1,9 +1,7 @@
 fn appendBytes(dst String, src String) String:
     out String = dst
-    i i32 = 0
-    while i < src.size:
+    for i in Range::new(0, src.size):
         out.push(src.data[i])
-        i += 1
     return out
 
 fn sliceBytes(src String, start i32, count i32) String:

@@ -1,7 +1,7 @@
 struct Node:
     id String
 
-    pub fn create(name String, image String, env Array<String>, ports Array<String>, cmd String) Promise<Node>:
+    pub fn new(name String, image String, env Array<String>, ports Array<String>, cmd String) Promise<Node>:
         return createNode(name, image, env, ports, cmd)
 
     use "./life"
