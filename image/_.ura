@@ -1,0 +1,11 @@
+struct Image:
+    name String
+    tag String
+
+    pub fn new() Image:
+        img Image
+        img.tag = "latest"
+        return img
+
+    use "./parse"
+    use "./pull"

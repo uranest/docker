@@ -9,10 +9,10 @@ fn exec(cmd String) Promise<String>:
     args.add(Json::text(cmd))
     body.put("Cmd", args)
 
-    reply Reply = match engine.post($"/containers/{self.id}/exec", body):
-                  case fail(e):   return Promise::fail(e)
-                  case pending(): return Promise::fail("docker: exec pending\n")
-                  case ok(got):   got
+    reply Http::Reply = match engine.post($"/containers/{self.id}/exec", body):
+                        case fail(e):   return Promise::fail(e)
+                        case pending(): return Promise::fail("docker: exec pending\n")
+                        case ok(got):   got
     if not engine.ok(reply):
         return Promise::fail(engine.failText(reply))
 

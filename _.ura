@@ -1,4 +1,4 @@
-// uranest/docker — Container model over the Docker Engine API.
+// uranest/docker — Docker::Container and Docker::Image over the Engine API.
 
 use "@/core"
 use "@/cstd"
@@ -6,4 +6,20 @@ use "@/json"
 use "@/http"
 
 use "./engine"
-use "./container"
+
+mod Docker:
+    use "./image"
+    use "./container"
+
+operator = (left &Docker::Image, right &Docker::Image):
+    left.name = right.name
+    left.tag = right.tag
+
+operator = (left &Docker::Container, right &Docker::Container):
+    left.image = right.image
+    left.name = right.name
+    left.id = right.id
+    left.envText = right.envText
+    left.portText = right.portText
+    left.cmdText = right.cmdText
+    left.hostPort = right.hostPort

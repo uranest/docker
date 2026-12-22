@@ -1,7 +1,7 @@
-fn failText(reply Reply) String:
+fn failText(reply Http::Reply) String:
     return $"docker: http {reply.status} {reply.body}\n"
 
-fn ok(reply Reply) bool:
+fn ok(reply Http::Reply) bool:
     code i32 = reply.status as i32
     return code >= 200 and code < 300
 

@@ -5,7 +5,7 @@
 <h1 align="center">docker</h1>
 
 <p align="center">
-  Container model for <a href="https://github.com/uranest/ura">ura</a>.
+  Docker model for <a href="https://github.com/uranest/ura">ura</a>.
 </p>
 
 <p align="center">
@@ -14,12 +14,17 @@
 
 ---
 
-Container model for Ura. Fill a `Container`, then start it.
+Fill a `Docker::Container`, then start it. `::new()` only builds the value.
 
 ```ura
 use "@/docker"
 
-pg Container = Container::new("postgres:16")
+img Docker::Image = Docker::Image::new()
+img.name = "postgres:16"
+img.pull()
+
+pg Docker::Container = Docker::Container::new()
+pg.image = "postgres:16"
 pg.name = "ura-pg"
 pg.port(5432, 5432)
 pg.env("POSTGRES_PASSWORD", "ura")

@@ -1,4 +1,6 @@
 fn start() Status:
+    if self.image.size == 0:
+        return Status::fail("docker: image is empty\n")
     node Node = match Node::new(self.name, self.image, self.envText, self.portText, self.cmdText):
                 case fail(e):   return Status::fail(e)
                 case pending(): return Status::fail("docker: create pending\n")

@@ -1,0 +1,20 @@
+fn pull() Status:
+    parsed Image = self.parse(self.name)
+    if self.tag.size > 0:
+        if self.tag != "latest" or parsed.tag == "latest":
+            colon String = ":"
+            if self.name.find(colon.chars()) < 0:
+                parsed.tag = self.tag
+    engine Engine = Engine::open()
+    empty String
+    path String = $"/images/create?fromImage={parsed.name}&tag={parsed.tag}"
+    reply Http::Reply = match engine.post(path, empty):
+                        case fail(e):   return Status::fail(e)
+                        case pending(): return Status::fail("docker: pull pending\n")
+                        case ok(got):   got
+    if not engine.ok(reply):
+        return Status::fail(engine.failText(reply))
+    err String = "\"error\""
+    if reply.body.contains(err.chars()):
+        return Status::fail(reply.body)
+    return Status::ok()
