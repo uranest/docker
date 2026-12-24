@@ -1,8 +1,7 @@
 fn nodeFrom(engine Engine, reply Http::Reply) Promise<Node>:
     if not engine.ok(reply):
         return Promise::fail(engine.failText(reply))
-    node Node
-    node.id = engine.jsonId(reply.body)
+    node Node = {id: engine.jsonId(reply.body)}
     if node.id.size == 0:
         return Promise::fail("docker: create returned no id\n")
     return Promise::ok(node)
@@ -16,8 +15,7 @@ fn createOnce(path String, body String) Promise<Node>:
     return nodeFrom(engine, reply)
 
 fn existingNode(name String) Promise<Node>:
-    node Node
-    node.id = name
+    node Node = {id: name}
     return node.inspect()
 
 fn createNode(name String, image String, env Array<String>, ports Array<String>, binds Array<String>, host String, cmd String) Promise<Node>:

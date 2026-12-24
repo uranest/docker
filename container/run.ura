@@ -7,8 +7,7 @@ fn start() Status:
             case pending():
                 return Status::fail("docker: inspect pending\n")
             case ok():
-                node Node
-                node.id = self.id
+                node Node = {id: self.id}
                 match node.start():
                     case fail(e):
                         return Status::fail(e)
@@ -34,20 +33,17 @@ fn start() Status:
             return Status::fail("docker: start pending\n")
         case ok():
             return Status::ok()
-    return Status::fail("docker: start pending\n")
 
 fn exec(cmd String) Promise<String>:
     if self.id.size == 0:
         return Promise::fail("docker: container not started\n")
-    node Node
-    node.id = self.id
+    node Node = {id: self.id}
     return node.exec(cmd)
 
 fn stop() Status:
     if self.id.size == 0:
         return Status::ok()
-    node Node
-    node.id = self.id
+    node Node = {id: self.id}
     match node.stop():
         case fail(e):
             return Status::fail(e)

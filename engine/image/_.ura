@@ -3,9 +3,7 @@ struct Image:
     tag String
 
     pub fn parse(text String) Image:
-        image Image
-        image.name = text
-        image.tag = "latest"
+        image Image = {name: text, tag: "latest"}
         slash String = "/"
         sep String = ":"
         slashAt i32 = text.find(slash.chars())

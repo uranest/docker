@@ -10,8 +10,7 @@ struct Container:
     hostPort i32
 
     pub fn new() Container:
-        box Container
-        return box
+        return {}
 
     fn env(key String, value String):
         self.envText.push($"{key}={value}")

@@ -1,7 +1,5 @@
 fn parse(text String) Image:
-    image Image
-    image.name = text
-    image.tag = "latest"
+    image Image = {name: text, tag: "latest"}
     slashAt i32 = -1
     colon i32 = -1
     for i in Range::new(0, text.size):

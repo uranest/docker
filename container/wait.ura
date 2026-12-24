@@ -1,7 +1,6 @@
 fn ready() Status:
     for tries in Range::new(0, 120):
-        node Node
-        node.id = self.id
+        node Node = {id: self.id}
         if node.running():
             if self.hostPort == 0 or self.portOpen():
                 return Status::ok()

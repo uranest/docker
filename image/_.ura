@@ -3,9 +3,7 @@ struct Image:
     tag String
 
     pub fn new() Image:
-        img Image
-        img.tag = "latest"
-        return img
+        return {tag: "latest"}
 
     use "./parse"
     use "./pull"

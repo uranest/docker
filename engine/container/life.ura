@@ -12,8 +12,7 @@ fn inspect() Promise<Node>:
         case pending():
             return Promise::fail("docker: inspect pending\n")
         case ok(doc):
-            node Node
-            node.id = doc.field("Id").asText()
+            node Node = {id: doc.field("Id").asText()}
             if node.id.size == 0:
                 node.id = self.id
             return Promise::ok(node)

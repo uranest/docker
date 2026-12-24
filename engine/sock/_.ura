@@ -2,22 +2,18 @@ struct Sock:
     path String
 
     pub fn find() Sock:
-        sock Sock
         name String = "DOCKER_HOST"
         host char[] = cstd::getenv(name.chars())
         if host != []:
             text String = String::new(host)
             prefix String = "unix://"
             if text.startsWith(prefix.chars()):
-                sock.path = text.substr(7, text.size - 7)
-                return sock
+                return {path: text.substr(7, text.size - 7)}
         uid i32 = cstd::getuid()
         user String = $"/run/user/{uid}/docker.sock"
         if cstd::access(user.chars(), cstd::F_OK) == 0:
-            sock.path = user
-            return sock
-        sock.path = "/var/run/docker.sock"
-        return sock
+            return {path: user}
+        return {path: "/var/run/docker.sock"}
 
 operator = (left &Sock, right &Sock):
     left.path = right.path

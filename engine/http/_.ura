@@ -3,11 +3,8 @@ struct Engine:
     client Http::Client
 
     pub fn open() Engine:
-        engine Engine
         found Sock = Sock::find()
-        engine.sock = found.path
-        engine.client = Http::Client::unix(engine.sock)
-        return engine
+        return {sock: found.path, client: Http::Client::unix(found.path)}
 
     fn get(path String) Promise<Http::Reply>:
         return self.client.get(path)

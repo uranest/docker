@@ -4,9 +4,7 @@ struct Stream:
     raw String
 
     pub fn new(raw String) Stream:
-        stream Stream
-        stream.raw = raw
-        return stream
+        return {raw: raw}
 
     fn demux() String:
         out String
