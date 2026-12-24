@@ -21,5 +21,7 @@ operator = (left &Docker::Container, right &Docker::Container):
     left.id = right.id
     left.envText = right.envText
     left.portText = right.portText
+    left.bindText = right.bindText
     left.cmdText = right.cmdText
+    left.bindHost = right.bindHost
     left.hostPort = right.hostPort

@@ -10,7 +10,7 @@ fn splitPort(pair String) Array<String>:
     parts.push(pair.substr(colon + 1, pair.size - colon - 1))
     return parts
 
-fn createBody(image String, env Array<String>, ports Array<String>, cmd String) String:
+fn createBody(image String, env Array<String>, ports Array<String>, binds Array<String>, host String, cmd String) String:
     body Json = Json::object()
     body.put("Image", Json::text(image))
     body.put("Env", Json::strings(env))
@@ -18,18 +18,22 @@ fn createBody(image String, env Array<String>, ports Array<String>, cmd String) 
     bindings Json = Json::object()
     for i in Range::new(0, ports.size):
         parts Array<String> = splitPort(ports[i])
-        host String = parts[0]
+        port String = parts[0]
         guest String = parts[1]
         tcp String = $"{guest}/tcp"
         exposed.put(tcp, Json::object())
         bind Json = Json::object()
-        bind.put("HostPort", Json::text(host))
+        bind.put("HostPort", Json::text(port))
+        if host.size > 0:
+            bind.put("HostIp", Json::text(host))
         row Json = Json::array()
         row.add(bind)
         bindings.put(tcp, row)
     body.put("ExposedPorts", exposed)
     hostConfig Json = Json::object()
     hostConfig.put("PortBindings", bindings)
+    if binds.size > 0:
+        hostConfig.put("Binds", Json::strings(binds))
     body.put("HostConfig", hostConfig)
     if cmd.size > 0:
         args Json = Json::array()

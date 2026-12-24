@@ -1,0 +1,14 @@
+fn find() Status:
+    if self.name.size == 0:
+        return Status::fail("docker: name is empty\n")
+    node Node
+    node.id = self.name
+    match node.inspect():
+        case fail(why):
+            return Status::fail(why)
+        case pending():
+            return Status::fail("docker: inspect pending\n")
+        case ok(got):
+            self.id = got.id
+            return Status::ok()
+    return Status::fail("docker: inspect pending\n")

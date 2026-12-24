@@ -15,11 +15,16 @@ fn createOnce(path String, body String) Promise<Node>:
                         case ok(got):   got
     return nodeFrom(engine, reply)
 
-fn createNode(name String, image String, env Array<String>, ports Array<String>, cmd String) Promise<Node>:
+fn existingNode(name String) Promise<Node>:
+    node Node
+    node.id = name
+    return node.inspect()
+
+fn createNode(name String, image String, env Array<String>, ports Array<String>, binds Array<String>, host String, cmd String) Promise<Node>:
     path String = "/containers/create"
     if name.size > 0:
         path = $"/containers/create?name={name}"
-    body String = createBody(image, env, ports, cmd)
+    body String = createBody(image, env, ports, binds, host, cmd)
     why String
     match createOnce(path, body):
         case pending():
@@ -43,13 +48,5 @@ fn createNode(name String, image String, env Array<String>, ports Array<String>,
 
     conflict String = "http 409"
     if name.size > 0 and why.contains(conflict.chars()):
-        old Node
-        old.id = name
-        match old.remove():
-            case fail(e):
-                return Promise::fail(e)
-            case pending():
-                return Promise::fail("docker: remove pending\n")
-            case ok():
-        return createOnce(path, body)
+        return existingNode(name)
     return Promise::fail(why)

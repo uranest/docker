@@ -4,7 +4,9 @@ struct Container:
     id String
     envText Array<String>
     portText Array<String>
+    bindText Array<String>
     cmdText String
+    bindHost String
     hostPort i32
 
     pub fn new() Container:
@@ -19,9 +21,16 @@ struct Container:
         if self.hostPort == 0:
             self.hostPort = host
 
+    fn bind(host String):
+        self.bindHost = host
+
+    fn volume(name String, path String):
+        self.bindText.push($"{name}:{path}")
+
     fn cmd(text String):
         self.cmdText = text
 
     use "./run"
+    use "./find"
     use "./port"
     use "./wait"
